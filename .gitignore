@@ -1,0 +1,26 @@
+# IDE settings (PyCharm / VS Code)
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Зависимости и виртуальное окружение
+.venv/
+venv/
+.env
+
+# Кэш Python и тестов
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+.coverage
+htmlcov/
+
+# Allure отчеты (результаты генерации)
+allure-results/
+allure-report/
+
+# Базы данных
+*.sqlite3
+*.db

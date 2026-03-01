@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./prod_music.db:/app/prod_music.db
+    environment:
+      DATABASE_URL: "sqlite:///./prod_music.db"
+      SECRET_KEY: "super_secret_key_for_dev"
+      ALGORITHM: "HS256"
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+    restart: always
+
+  tests:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      # Для тестов используем базу в памяти, чтобы не портить prod_music.db
+      DATABASE_URL: "sqlite:///:memory:"
+      SECRET_KEY: "test_secret_key"
+    # Команда для запуска тестов при старте этого контейнера
+    command: pytest --alluredir=allure-results
+    depends_on:
+      - api
