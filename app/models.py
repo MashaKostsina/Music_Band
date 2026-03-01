@@ -27,7 +27,9 @@ class Album(Base):
     owner = relationship("User", back_populates="albums")
 
     # Каскад: если удаляется Album -> удаляются все входящие в него Songs
-    songs = relationship("Song", back_populates="owner_album", cascade="all, delete-orphan")
+    songs = relationship(
+        "Song", back_populates="owner_album", cascade="all, delete-orphan"
+    )
 
 
 class Song(Base):

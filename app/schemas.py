@@ -8,21 +8,30 @@ from pydantic import BaseModel, HttpUrl, ConfigDict, Field, field_validator
 class UserBase(BaseModel):
     username: str
 
+
 class UserCreate(UserBase):
     username: str
-    password: str = Field(..., min_length=6, description="Пароль должен быть не менее 6 символов")
+    password: str = Field(
+        ..., min_length=6, description="Пароль должен быть не менее 6 символов"
+    )
+
 
 class UserOut(UserBase):
     id: int
-    model_config = ConfigDict(from_attributes=True) # Позволяет Pydantic читать данные из объектов SQLAlchemy
+    model_config = ConfigDict(
+        from_attributes=True
+    )  # Позволяет Pydantic читать данные из объектов SQLAlchemy
+
 
 # --- Схемы для Авторизации ---
 class Token(BaseModel):
     access_token: str
     token_type: str
 
+
 class TokenData(BaseModel):
     username: Optional[str] = None
+
 
 # Схема для песни
 class SongBase(BaseModel):
@@ -32,7 +41,7 @@ class SongBase(BaseModel):
 
 class SongCreate(SongBase):
     """Схема для создания песни - здесь применяются валидации."""
-    
+
     @field_validator("youtube_url")
     @classmethod
     def validate_youtube_url(cls, v: Optional[HttpUrl]) -> Optional[HttpUrl]:
@@ -59,7 +68,7 @@ class AlbumBase(BaseModel):
 
 class AlbumCreate(AlbumBase):
     """Схема для создания альбома - здесь применяются валидации."""
-    
+
     @field_validator("release_year")
     @classmethod
     def validate_release_year(cls, v: int) -> int:
@@ -71,6 +80,6 @@ class AlbumCreate(AlbumBase):
 
 class Album(AlbumBase):
     id: int
-    owner_id: int # Важно! Чтобы фронтенд/тесты знали, чей это альбом
+    owner_id: int  # Важно! Чтобы фронтенд/тесты знали, чей это альбом
     songs: List[Song] = Field(default_factory=list)
     model_config = ConfigDict(from_attributes=True)
